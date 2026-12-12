@@ -42,21 +42,21 @@
       <button type="submit" id="loginBtn" class="btn btn-primary btn-lg" style="width: 100%;">
         <span id="loginBtnText">Masuk ke Akun</span>
       </button>
-
-      <!-- TOMBOL OTOMATIS DOSEN -->
-      <button type="button" id="demoLoginBtn" class="btn btn-lg" style="width: 100%; margin-top: 1rem; background-color: #e8f5e9; color: #2e7d32; border: 2px solid #c8e6c9; font-weight: bold;">
-        ⚡ Masuk Otomatis (Akses Dosen)
-      </button>
     </form>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // ========================================================
+    // PASTIKAN GANTI URL DAN KEY DI BAWAH INI DENGAN MILIK PROYEK BARUMU!
+    // ========================================================
     const supabaseUrl = 'https://ewvqswqweuokrafcletl.supabase.co';
     const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3dnFzd3F3ZXVva3JhZmNsZXRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3Mjc4NzIsImV4cCI6MjExMDMwMzg3Mn0.-H2ZAvkJLcGBEG1POuUnrcA9AYbTcxATJakSsCF7Qac';
+    // ========================================================
+
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
-    // 1. Logika Login Manual (Bebas dipakai siapa saja)
+    // 1. Logika Login Manual
     document.getElementById('loginForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const btnText = document.getElementById('loginBtnText');
@@ -90,30 +90,6 @@
         alert(`Tautan reset kata sandi telah dikirim ke email ${email}.`);
       } catch (error) {
         alert('Gagal mengirim email reset: ' + error.message);
-      }
-    });
-
-    // 3. Logika Tombol Masuk Otomatis (Khusus Dosen)
-    document.getElementById('demoLoginBtn').addEventListener('click', async function() {
-      const btn = this;
-      btn.disabled = true;
-      btn.textContent = 'Memproses Masuk Otomatis...';
-
-      try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email: 'sulaeman98@gmail.com', // Email dosen
-          password: 'Admin123',          // Password dosen (Case Sensitive)
-        });
-
-        if (error) throw error;
-        
-        alert('Berhasil masuk otomatis! Selamat datang.');
-        window.location.href = 'index.html';
-
-      } catch (error) {
-        alert('Gagal masuk otomatis: ' + error.message);
-        btn.disabled = false;
-        btn.textContent = '⚡ Masuk Otomatis (Akses Dosen)';
       }
     });
   </script>
