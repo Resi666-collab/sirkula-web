@@ -1,4 +1,4 @@
-const SUPABASE_URL = 'https://ewvqswqweuokrafcletl.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://ewvqswqweuokrafcletl.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3dnFzd3F3ZXVva3JhZmNsZXRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNjQ4NDksImV4cCI6MjExMjY0MDg0OX0.L_vqZ08kvqcvc2Kl6xNPpO4aRtj2VE2hBXt28wgexhE';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentListingData = null;
